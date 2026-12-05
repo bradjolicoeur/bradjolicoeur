@@ -1,6 +1,7 @@
 # BlastCMS Content — The Broadaxe and the Altar Landing Page
 
-Copy/paste guide for creating the Landing Page record in BlastCMS.
+Original draft for the Landing Page record in BlastCMS. The live record now
+contains updated purchase links; review it before using this draft.
 
 **Page type:** Landing Page  
 **Slug:** `the-broadaxe-and-the-altar`  
@@ -64,7 +65,7 @@ Bradley Jolicoeur is the grandson of Alex and Peggy Jolicoeur, whose lives inspi
 
 ## Where to Buy
 
-<div class="book-coming-soon">Coming Soon</div>
+**Coming Soon**
 
 ---BODY-END---
 
@@ -72,5 +73,5 @@ Bradley Jolicoeur is the grandson of Alex and Peggy Jolicoeur, whose lives inspi
 
 - Confirm the BlastCMS record and uploaded cover are saved before deploying the page.
 - Add `/books` and `/books/the-broadaxe-and-the-altar` to the CMS-managed sitemap as appropriate.
-- Replace the availability note with verified retailer links when available. Do not add a purchase link until it is confirmed.
+- Keep retailer links in the CMS as Markdown links, with styling in the website.
 - Check the cover, metadata, navigation, and layout on mobile and desktop.

@@ -1,0 +1,46 @@
+@model LandingPage
+@{
+    var title = Model?.HeroTitle ?? (string)ViewData["FallbackTitle"];
+    var phrase = Model?.HeroPhrase ?? (string)ViewData["FallbackPhrase"];
+    var theme = (string)ViewData["BookTheme"];
+    var category = (string)ViewData["BookCategory"];
+}
+
+<link rel="stylesheet" href="~/css/book-landing.css" asp-append-version="true" />
+
+<div class="book-landing @theme">
+    <section class="book-hero" aria-labelledby="book-title">
+        <div class="book-hero-inner">
+            <div class="book-hero-copy">
+                <p class="book-eyebrow"><span></span>@category<span></span></p>
+                <h1 id="book-title">@title</h1>
+                <p class="book-hero-phrase">@phrase</p>
+                <div class="book-hero-rule" aria-hidden="true">✦</div>
+                @if (!string.IsNullOrWhiteSpace(Model?.Description))
+                {
+                    <p class="book-hero-description">@Model.Description</p>
+                }
+                <a class="book-discover" href="@(Context.Request.Path)#book-content">Discover the book <span aria-hidden="true">↓</span></a>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model?.HeroImageUrl))
+            {
+                <div class="book-cover-stage">
+                    <div class="book-cover-frame">
+                        <img src="@Model.HeroImageUrl" alt="Cover of @title" />
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="book-hero-bottom" aria-hidden="true"><span>@title</span><span>✦</span><span>@phrase</span></div>
+    </section>
+
+    <section class="book-content" id="book-content" aria-label="About the book">
+        <div class="book-content-label"><span></span> Between the covers</div>
+        <div class="book-body">
+            @if (!string.IsNullOrWhiteSpace(Model?.Body))
+            {
+                @Html.Raw(MarkdownHelper.Transform(Model.Body))
+            }
+        </div>
+    </section>
+</div>

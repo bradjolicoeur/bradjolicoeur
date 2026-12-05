@@ -3,23 +3,13 @@
 @{
     Layout = "~/Pages/Shared/_Layout.cshtml";
     ViewData["Title"] = Model.PageData?.Title ?? "The Constraint Loop | A Novel of AI, Flow, and Trust";
+    ViewBag.Title = ViewData["Title"];
     ViewBag.Description = Model.PageData?.Description ?? "A business novel about AI-driven software delivery, trust, and flow—ideal for engineering leaders, CTOs, and Theory of Constraints readers.";
     ViewBag.Image = Model.PageData?.HeroImageUrl;
+    ViewData["FallbackTitle"] = "The Constraint Loop";
+    ViewData["FallbackPhrase"] = "A Novel of AI, Flow, and Trust";
+    ViewData["BookTheme"] = "book-constraint";
+    ViewData["BookCategory"] = "A business novel";
 }
 
-<partial name="_BookLandingStyles" />
-
-<div class="book-landing">
-    <section class="book-hero">
-        @if (!string.IsNullOrEmpty(Model.PageData?.HeroImageUrl))
-        {
-            <img src="@Model.PageData.HeroImageUrl" alt="The Constraint Loop cover" />
-        }
-        <h1>@(Model.PageData?.HeroTitle ?? "The Constraint Loop")</h1>
-        <p>@(Model.PageData?.HeroPhrase ?? "A Novel of AI, Flow, and Trust")</p>
-    </section>
-
-    <div class="book-body">
-        @Html.Raw(MarkdownHelper.Transform(Model.PageData?.Body))
-    </div>
-</div>
+<partial name="_BookLanding" model="Model.PageData" />

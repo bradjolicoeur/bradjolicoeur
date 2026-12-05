@@ -1,10 +1,12 @@
 # BlastCMS Content — The Constraint Loop Landing Page
 
-Copy/paste guide for creating the Landing Page record in BlastCMS.
+Original draft for the Landing Page record in BlastCMS. The live record now
+contains updated story details and purchase links; review it before using this
+draft.
 
 **Page type:** Landing Page
 **Slug:** `the-constraint-loop`
-**Live URL:** `/books/the-constraint-loop` (linked from main navigation as "Books")
+**Live URL:** `/books/the-constraint-loop` (linked from the Books page)
 
 ---
 
@@ -50,7 +52,7 @@ AI made the team faster. It also made the system less trustworthy.
 
 When software delivery accelerates before an organization learns how to manage flow, the real bottleneck doesn’t disappear—it tightens.
 
-<div class="book-coming-soon">Coming Soon</div>
+**Coming Soon**
 
 ## The Book
 
@@ -88,7 +90,7 @@ It is designed as a practical working session tool for CTOs, VPs of Engineering,
 
 The workbook includes self-assessment prompts, leadership discussion questions, and structured worksheets that can be used in a solo pre-read or in a 2-4 hour team session to surface the real bottleneck and leave with a smaller set of better decisions.
 
-<div class="book-coming-soon">Coming Soon</div>
+**Coming Soon**
 
 ## About the Author
 
@@ -96,7 +98,7 @@ Bradley Jolicoeur is a software architect and engineering leader with more than 
 
 ## Where to Buy
 
-<div class="book-coming-soon">Coming Soon</div>
+**Coming Soon**
 
 ---BODY-END---
 
@@ -104,6 +106,5 @@ Bradley Jolicoeur is a software architect and engineering leader with more than 
 
 ## Internal notes (do not paste into Body)
 
-- Page is currently a "Coming Soon" announcement — buy/workbook CTA buttons and the Praise section have been removed until real links and endorsements exist.
-- When ready to go live, restore the buy/workbook CTA buttons (see git history) and add the Praise section back in with real endorsements.
+- Keep retailer links in the CMS as Markdown links, with styling in the website. Do not add unverified endorsements.
 - Suggested keywords for BlastCMS SEO/tags field: AI software delivery novel, Theory of Constraints book, engineering leadership novel, AI-assisted development book, software delivery business novel, CTO leadership book AI, product and engineering flow, business novel about trust and delivery.
