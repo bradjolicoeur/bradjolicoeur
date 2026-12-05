@@ -2925,7 +2925,12 @@
             "nullable": true
           },
           "image": {
-            "$ref": "#/components/schemas/ImageFile"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageFile"
+              }
+            ],
+            "nullable": true
           },
           "body": {
             "type": "string",

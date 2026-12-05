@@ -1,0 +1,62 @@
+@page "/books/the-last-summer-at-bear-pond"
+@model TheLastSummerAtBearPondModel
+@using Markdig
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = Model.PageData.Title;
+    ViewBag.Title = Model.PageData.Title;
+    ViewBag.Description = Model.PageData.Description;
+    ViewBag.Image = Model.PageData.HeroImageUrl;
+    var markdown = new MarkdownPipelineBuilder().UseAdvancedExtensions().DisableHtml().Build();
+}
+
+<link rel="stylesheet" href="~/css/bear-pond.css" asp-append-version="true" />
+
+<div class="bear-pond">
+    <section class="bear-pond-hero" aria-labelledby="book-title">
+        <div class="bear-pond-hero-inner">
+            <div class="bear-pond-hero-copy">
+                <p class="bear-pond-eyebrow"><span></span> @Model.Setting.Title <span></span></p>
+                <div class="bear-pond-place">@Html.Raw(Markdown.ToHtml(Model.Setting.Body, markdown))</div>
+                <h1 id="book-title">@Model.PageData.HeroTitle</h1>
+                <p class="bear-pond-author-line">@Model.PageData.HeroPhrase</p>
+                <div class="bear-pond-rule" aria-hidden="true">✦</div>
+                <div class="bear-pond-tagline">@Html.Raw(Markdown.ToHtml(Model.Tagline.Body, markdown))</div>
+                <a class="bear-pond-button" href="/books/the-last-summer-at-bear-pond#story">Discover the story <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="bear-pond-cover-stage">
+                <div class="bear-pond-cover-frame">
+                    <img src="@Model.PageData.HeroImageUrl" alt="Cover of @Model.PageData.HeroTitle" width="1024" height="1536" />
+                </div>
+            </div>
+        </div>
+        <div class="bear-pond-hero-bottom" aria-hidden="true"><span>@Model.PageData.HeroTitle</span><span>✦</span><span>@Model.PageData.HeroPhrase</span></div>
+    </section>
+
+    <section class="bear-pond-section" id="story" aria-labelledby="story-title">
+        <div>
+            <p class="bear-pond-eyebrow bear-pond-dark"><span></span> The story</p>
+            <h2 id="story-title">@Model.Story.Title</h2>
+            <div class="bear-pond-intro-note">@Html.Raw(Markdown.ToHtml(Model.Story.Body, markdown))</div>
+        </div>
+        <div class="bear-pond-copy bear-pond-story-copy">@Html.Raw(Markdown.ToHtml(Model.PageData.Body, markdown))</div>
+    </section>
+
+    <section class="bear-pond-interlude" aria-label="About the novel">
+        <p class="bear-pond-eyebrow"><span></span> @Model.Interlude.Title <span></span></p>
+        <div class="bear-pond-interlude-copy">@Html.Raw(Markdown.ToHtml(Model.Interlude.Body, markdown))</div>
+        <div aria-hidden="true">✦</div>
+    </section>
+
+    <section class="bear-pond-section" id="author" aria-labelledby="author-title">
+        <div>
+            <p class="bear-pond-eyebrow bear-pond-dark"><span></span> Behind the story</p>
+            <h2 id="author-title">About the <em>author</em></h2>
+        </div>
+        <div class="bear-pond-copy">
+            <h3>@Model.Author.Title</h3>
+            @Html.Raw(Markdown.ToHtml(Model.Author.Body, markdown))
+            <a class="bear-pond-text-link" asp-page="/About">More about the author <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+</div>

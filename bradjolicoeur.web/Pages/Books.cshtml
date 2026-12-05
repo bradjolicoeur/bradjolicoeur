@@ -68,7 +68,7 @@
         background: #eae5dd;
     }
 
-    .book-card:nth-child(2) .book-cover {
+    .book-card-constraint .book-cover {
         background: #e4e9ec;
     }
 
@@ -130,6 +130,23 @@
     </header>
 
     <div class="books-shelf">
+        @if (Model.BearPond != null)
+        {
+        <article class="book-card">
+            <a class="book-cover" asp-page="/TheLastSummerAtBearPond" aria-label="Explore @Model.BearPond.HeroTitle">
+                @if (!string.IsNullOrEmpty(Model.BearPond.HeroImageUrl))
+                {
+                    <img src="@Model.BearPond.HeroImageUrl" alt="Cover of @Model.BearPond.HeroTitle" />
+                }
+            </a>
+            <div class="book-card-content">
+                <p class="book-genre">Historical fiction</p>
+                <h2>@Model.BearPond.HeroTitle</h2>
+                <p>@Model.BearPond.Description</p>
+                <a class="book-link" asp-page="/TheLastSummerAtBearPond">Explore the book &rarr;</a>
+            </div>
+        </article>
+        }
         <article class="book-card">
             <a class="book-cover" asp-page="/TheBroadaxeAndTheAltar" aria-label="Explore The Broadaxe and the Altar">
                 @if (!string.IsNullOrEmpty(Model.Broadaxe?.HeroImageUrl))
@@ -144,7 +161,7 @@
                 <a class="book-link" asp-page="/TheBroadaxeAndTheAltar">Explore the book &rarr;</a>
             </div>
         </article>
-        <article class="book-card">
+        <article class="book-card book-card-constraint">
             <a class="book-cover" asp-page="/TheConstraintLoop" aria-label="Explore The Constraint Loop">
                 @if (!string.IsNullOrEmpty(Model.ConstraintLoop?.HeroImageUrl))
                 {
