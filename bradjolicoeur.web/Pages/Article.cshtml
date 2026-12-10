@@ -1,4 +1,4 @@
-﻿@page "{slug?}"
+@page "{slug?}"
 @model ArticleModel
 @using bradjolicoeur.web.Components
 
@@ -64,5 +64,55 @@
 
 </div>
 
+@section Scripts {
+    <script>
+        (function () {
+            var body = document.querySelector('.blog-body');
+            if (!body) return;
 
+            body.querySelectorAll('pre').forEach(function (pre) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'copy-code-btn';
+                btn.textContent = 'Copy';
+                btn.addEventListener('click', function () {
+                    var code = pre.querySelector('code') || pre;
+                    navigator.clipboard.writeText(code.innerText).then(function () {
+                        btn.textContent = 'Copied';
+                        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+                    });
+                });
+                pre.appendChild(btn);
+            });
 
+            var headings = body.querySelectorAll('h2[id], h3[id]');
+            var h2Count = body.querySelectorAll('h2[id]').length;
+            if (h2Count < 3) return;
+
+            var toc = document.createElement('details');
+            toc.className = 'blog-toc';
+            toc.innerHTML = '<summary>In this article</summary>';
+            var root = document.createElement('ul');
+            var sub = null;
+            headings.forEach(function (h) {
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                li.appendChild(a);
+                if (h.tagName === 'H2') {
+                    root.appendChild(li);
+                    sub = null;
+                } else {
+                    if (!sub) {
+                        sub = document.createElement('ul');
+                        (root.lastElementChild || root).appendChild(sub);
+                    }
+                    sub.appendChild(li);
+                }
+            });
+            toc.appendChild(root);
+            body.insertBefore(toc, body.firstChild);
+        })();
+    </script>
+}
