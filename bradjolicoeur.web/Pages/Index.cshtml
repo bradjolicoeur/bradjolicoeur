@@ -145,6 +145,29 @@
     </div>
 </section>
 
+<section class="featured-book">
+    <div class="section-inner">
+        <p class="section-label">Books</p>
+        <div class="featured-book-content">
+            @if (!string.IsNullOrEmpty(Model.ConstraintLoop?.HeroImageUrl))
+            {
+                <a asp-page="/TheConstraintLoop" class="featured-book-cover" aria-label="Explore The Constraint Loop">
+                    <img src="@Model.ConstraintLoop.HeroImageUrl" alt="Cover of The Constraint Loop" loading="lazy" />
+                </a>
+            }
+            <div class="featured-book-copy">
+                <p class="featured-book-genre">Business fiction</p>
+                <h2>The Constraint Loop</h2>
+                <p>A novel about AI, software delivery, and the difference between moving faster and creating value.</p>
+                <div class="featured-book-links">
+                    <a asp-page="/TheConstraintLoop">Explore the book &rarr;</a>
+                    <a asp-page="/Books">View all books &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="contact" id="contact">
     <div class="contact-inner">
         <p class="section-label">Get in Touch</p>

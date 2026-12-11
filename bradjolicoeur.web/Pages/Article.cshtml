@@ -15,26 +15,45 @@
     </div>
     <div class="row margin-bottom-20">
         <div class="col-sm-8">
-            <div class="row">
-                <div class="col-sm-3">
-                    <div class="blog-thumbnail margin-bottom-20">
-                        <img src="@ViewBag.Image" alt="@Model.Article.Title" class="img-fluid" />
-                    </div>
+            <div class="article-header">
+                <div class="article-header-image">
+                    <img src="@ViewBag.Image" alt="@Model.Article.Title" />
                 </div>
-                <div class="col-sm-9">
+                <div class="article-header-details">
                     <h5>by Brad Jolicoeur</h5>
                     <h6>@Model.Article.PublishedDate.ToString("MM/dd/yyyy")</h6>
+                    @if (Model.RenderedContent.ReadingMinutes > 0)
+                    {
+                        <p>@Model.RenderedContent.ReadingMinutes min read</p>
+                    }
 
                     <component type="typeof(TagLinkList)" render-mode="ServerPrerendered" param-Tags="@Model.Article.GetTags()" />
+                    <div class="article-share" hidden>
+                        <button type="button" class="article-share-button" id="share-article">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3" />
+                                <circle cx="6" cy="12" r="3" />
+                                <circle cx="18" cy="19" r="3" />
+                                <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+                            </svg>
+                            Share article
+                        </button>
+                        <span id="share-status" class="article-share-status" role="status" aria-live="polite"></span>
+                        <div id="share-link-container" class="mt-2" hidden>
+                            <label for="share-link">Copy this link:</label>
+                            <input id="share-link" class="form-control form-control-sm" type="text" readonly />
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="text-align-top ">
-                <div class="blog-body">@Html.Raw(MarkdownHelper.Transform(Model.Article.Body))</div>
+                <div class="blog-body">@Html.Raw(Model.RenderedContent.Html)</div>
                 <hr class="mt-4 mb-4" />
                 <div class="author-bio mt-3">
                     <div class="author-bio-header">
                         <img src="https://storage.googleapis.com/blastcms-prod/blog-blastcms/93df8f5f-4118-4674-870b-18b6e5fe3c45-20260605135239.jpg"
                              alt="Brad Jolicoeur"
+                             loading="lazy"
                              class="author-bio-avatar" />
                         <h5 class="mb-0">About Brad Jolicoeur</h5>
                     </div>
@@ -69,6 +88,45 @@
         (function () {
             var body = document.querySelector('.blog-body');
             if (!body) return;
+
+            var shareButton = document.getElementById('share-article');
+            var shareStatus = document.getElementById('share-status');
+            var shareLink = document.getElementById('share-link');
+            var shareLinkContainer = document.getElementById('share-link-container');
+            var shareUrl = window.location.origin + window.location.pathname;
+            shareButton.parentElement.hidden = false;
+            shareButton.addEventListener('click', async function () {
+                shareStatus.textContent = '';
+                shareLinkContainer.hidden = true;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: document.querySelector('h1').textContent, url: shareUrl });
+                    } catch (error) {
+                        if (error.name !== 'AbortError') showShareLink();
+                    }
+                    return;
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(shareUrl);
+                        shareStatus.textContent = 'Link copied.';
+                        return;
+                    } catch (error) {
+                        showShareLink();
+                        return;
+                    }
+                }
+                showShareLink();
+            });
+
+            function showShareLink() {
+                shareStatus.textContent = 'Copy the link below to share.';
+                shareLink.value = shareUrl;
+                shareLinkContainer.hidden = false;
+                shareLink.focus();
+                shareLink.select();
+            }
 
             body.querySelectorAll('pre').forEach(function (pre) {
                 var btn = document.createElement('button');

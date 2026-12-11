@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using bradjolicoeur.core.blastcms;
+using bradjolicoeur.web.Helpers;
 using bradjolicoeur.web.Services;
 using LazyCache;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,8 @@ namespace bradjolicoeur.web.Pages
 
         public BlogArticle Article { get; set; }
 
+        public ArticleContent RenderedContent { get; set; }
+
         public ImageFile ImageUrl { get => Article.Image; }
 
         public IEnumerable<BlogArticle> Suggestions { get; set; }
@@ -41,7 +44,7 @@ namespace bradjolicoeur.web.Pages
             }
 
             Article = await _appCache.GetOrAddAsync($"blogarticle-{slug.ToLower()}", () => GetContent(slug));
-
+            RenderedContent = ArticleContent.FromMarkdown(Article.Body);
 
             Suggestions = await FilterSuggestions();
 

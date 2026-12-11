@@ -4,7 +4,7 @@
     <div class="text-align-top blog-summary">
         <hr />
         <h4>@Model.Title</h4>
-        <img src="@Model.Image?.ResolvedUrl" alt="@Model.Image?.Title" class="img-fluid" />
+        <img src="@Model.Image?.ResolvedUrl" alt="@Model.Image?.Title" class="img-fluid" loading="lazy" />
         
         <h6><strong>Brad Jolicoeur</strong>  -  @Model.PublishedDate.ToString("MM/dd/yyyy")</h6>
         <TagLinkList Tags="Model.GetTags()" />
